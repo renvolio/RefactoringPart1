@@ -28,8 +28,8 @@ public class UserService : IUserService
     public async Task<UserIdDTO?> UserPost(UserPostDTO userPostDto)
     {
 
-        var checking =  await _context.Users.AnyAsync(user => user.Email == userPostDto.Email);
-        if (checking)
+        var IsHavingEmail =  await _context.Users.AnyAsync(user => user.Email == userPostDto.Email);
+        if (IsHavingEmail)
         {
             return null;
         }
