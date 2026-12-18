@@ -34,9 +34,7 @@ public class AuthTask4Service : IAuthTask4Service
             return null;
         }
 
-        // хэшировать пароль
         var hashedPassword = _passwordHashing.Hashing(userRegisterDto);
-        //создать в таблице новую запись
 
         var newUser = new User
         {
