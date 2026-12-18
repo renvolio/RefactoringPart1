@@ -43,10 +43,7 @@ public class StudentService : IStudentService
             Name = studentCreateDto.Name,
             Surname = studentCreateDto.Surname
         };
-
-        // StudentModel student = new StudentModel();
-        // student.Name = studentCreateDto.Name;
-        // student.Surname = studentCreateDto.Surname;
+        
 
         _context.Students.Add(superStudent);
         await _context.SaveChangesAsync();
