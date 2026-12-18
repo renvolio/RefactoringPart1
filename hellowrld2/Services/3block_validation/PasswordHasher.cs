@@ -7,7 +7,7 @@ namespace hellowrld2.Services._3block_validation;
 public interface IPasswordHasher
 {
     string Hashing(UserPostDTO userPostDto);
-    // bool Verify(UserPostDTO userPostDto, string password);
+
 }
 
 public class PasswordHasher : IPasswordHasher
