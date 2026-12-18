@@ -1,0 +1,17 @@
+  "DefaultConnection": "Host=localhost;Port=5432;Database=bombim_zimoy_backend;Username=postgres;Password=00000000"
+--первая база данных, для первого блока задач.
+
+"DefaultConnection": "Host=localhost;Port=5432;Database=2_sort;Username=postgres;Password=00000000"
+--это вторая база данных для второго блока задач на сортировку
+
+
+    "DefaultConnection": "Host=localhost;Port=5432;Database=3_validation;Username=postgres;Password=00000000"
+
+--третья база валидация
+
+
+
+
+
+    "DefaultConnection": "Host=localhost;Port=5432;Database=4_authorization;Username=postgres;Password=00000000"
+--четвертая база
