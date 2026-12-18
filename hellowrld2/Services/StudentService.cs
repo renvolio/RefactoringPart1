@@ -77,7 +77,6 @@ public class StudentService : IStudentService
     public async Task<StudentIdDTO> UpdateOptionalStudent(Guid id, StudentPatchDTO studentPatchDto)
     {
         var studentModel = await _context.Students.FirstOrDefaultAsync(x => x.Id == id);
-        var x = string.IsNullOrWhiteSpace(studentPatchDto.Name);
 
         if (studentModel == null) // он по айди просто не нашёл такой объект и он НУЛ
         {
