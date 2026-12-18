@@ -33,7 +33,7 @@ public class UserService : IUserService
         {
             return null;
         }
-        var userModel = new User()
+        var user = new User()
         {
             DisplayName = userPostDto.DisplayName,
             Email = userPostDto.Email,
@@ -41,12 +41,12 @@ public class UserService : IUserService
             PasswordHash = _passwordHasher.Hashing(userPostDto)
         };
 
-        _context.Users.AddAsync(userModel);
+        _context.Users.AddAsync(user);
         await _context.SaveChangesAsync();
 
         var userIdDto = new UserIdDTO()
         {
-            Id = userModel.Id
+            Id = user.Id
         };
         return userIdDto;
     }
