@@ -27,8 +27,7 @@ public class UserController : ControllerBase
 
 
         return Created("", new { Id = resultGood.Id });
-        // или так.
-        // return Created("", resultGood); 
+
     }
 
 
