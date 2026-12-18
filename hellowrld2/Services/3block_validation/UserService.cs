@@ -28,7 +28,7 @@ public class UserService : IUserService
     public async Task<UserIdDTO?> UserPost(UserPostDTO userPostDto)
     {
 
-        var checking =  await _context.Users.AnyAsync(p => p.Email == userPostDto.Email);
+        var checking =  await _context.Users.AnyAsync(user => user.Email == userPostDto.Email);
         if (checking)
         {
             return null;
@@ -54,12 +54,12 @@ public class UserService : IUserService
     public async Task<IEnumerable<UserGetDTO>> UserGet()
     {
 
-        var result  =  _context.Users.Select(p => new UserGetDTO
+        var result  =  _context.Users.Select(user => new UserGetDTO
         {
-            Id = p.Id,
-            DisplayName = p.DisplayName,
-            Email = p.Email,
-            PhoneNumber = p.PhoneNumber
+            Id = user.Id,
+            DisplayName = user.DisplayName,
+            Email = user.Email,
+            PhoneNumber = user.PhoneNumber
         });
         
         return await result.ToListAsync();
