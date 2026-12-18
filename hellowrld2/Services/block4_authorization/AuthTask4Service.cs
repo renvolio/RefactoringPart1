@@ -84,13 +84,13 @@ public class AuthTask4Service : IAuthTask4Service
 
     public async Task<IEnumerable<ReportDTO>> GetReports()
     {
-        var x = await _context.Reports.Select(p => new ReportDTO()
+        var reports = await _context.Reports.Select(p => new ReportDTO()
         {
             CreatedAt = p.CreatedAt,
             Id = p.Id,
             Reason = p.Reason
         }).ToListAsync();
-        return x;
+        return reports;
     }
 
     public async Task<object?> GetProfile(Guid idMe, Guid idTarget, string role)
