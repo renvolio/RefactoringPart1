@@ -51,12 +51,7 @@ public class AuthTask4Service : IAuthTask4Service
     public async Task<string?> Login(UserLoginDTO userLoginDto)
     {
         var userFromDb = await _context.Users.FirstOrDefaultAsync(user => user.Email == userLoginDto.Email);
-        if (userFromDb == null)
-        {
-            return null;
-        }
-
-        if (!_passwordHashing.Verify(userFromDb, userLoginDto.Password))
+        if (userFromDb == null || !_passwordHashing.Verify(userFromDb, userLoginDto.Password))
         {
             return null;
         }
